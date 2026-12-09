@@ -139,7 +139,7 @@ class ChaptersPickerScreen(
                     )
                     Column(
                         modifier = Modifier.fillMaxWidth()
-                            .padding(start = 1f.gridUnitsAsDp(), end = 1f.gridUnitsAsDp(), top = 1f.gridUnitsAsDp(), bottom = 0.5f.gridUnitsAsDp()),
+                            .padding(start = 1f.gridUnitsAsDp(), end = 1f.gridUnitsAsDp(), top = 1f.gridUnitsAsDp(), bottom = 0.75f.gridUnitsAsDp()),
                     ) {
                         LightText(
                             text = playback.title,
