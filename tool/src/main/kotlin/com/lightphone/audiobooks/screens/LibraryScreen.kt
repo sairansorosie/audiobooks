@@ -249,7 +249,7 @@ class LibraryScreen(private val audioActivity: SealedLightActivity) :
                     LightText(
                         text = "Audiobooks",
                         variant = LightTextVariant.Heading,
-                        modifier = Modifier.padding(start = 1f.gridUnitsAsDp(), end = 1f.gridUnitsAsDp(), bottom = 0.5f.gridUnitsAsDp()),
+                        modifier = Modifier.padding(start = 1f.gridUnitsAsDp(), end = 1f.gridUnitsAsDp(), bottom = 0.25f.gridUnitsAsDp()),
                     )
                     sortError?.let { message ->
                         LightText(
@@ -271,25 +271,27 @@ class LibraryScreen(private val audioActivity: SealedLightActivity) :
                                 Row(
                                     modifier = Modifier.fillMaxWidth()
                                         .padding(start = 1f.gridUnitsAsDp())
-                                        .heightIn(min = 48.dp),
-                                    verticalAlignment = Alignment.Top,
+                                        .heightIn(min = 2f.gridUnitsAsDp()),
+                                    verticalAlignment = Alignment.CenterVertically,
                                 ) {
                                     LightText(
                                         text = libraryBookCountLabel(books),
                                         variant = LightTextVariant.Detail,
                                         modifier = Modifier.weight(1f),
                                     )
-                                    // Keep the full sort touch area; align its visible label
-                                    // near the title instead of centering it in a tall row.
+                                    // Compact toolbar row: natural text height with a 2 GU minimum.
+                                    // Anchor the popup to the visible label, not the clickable container.
                                     Box(
                                         modifier = Modifier
-                                            .onGloballyPositioned { sortAnchor = popupAnchorBounds(it) }
                                             .lightClickable(onClickLabel = "Sort books") { sortMenuOpen = true }
-                                            .heightIn(min = 48.dp)
+                                            .heightIn(min = 2f.gridUnitsAsDp())
                                             .padding(start = 0.5f.gridUnitsAsDp()),
-                                        contentAlignment = Alignment.TopEnd,
+                                        contentAlignment = Alignment.CenterEnd,
                                     ) {
-                                        Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Row(
+                                            modifier = Modifier.onGloballyPositioned { sortAnchor = popupAnchorBounds(it) },
+                                            verticalAlignment = Alignment.CenterVertically,
+                                        ) {
                                             LightText(
                                                 text = librarySortLabel(selectedSort),
                                                 variant = LightTextVariant.Paragraph,
@@ -386,8 +388,10 @@ private fun LibrarySortMenu(
     onDismiss: () -> Unit,
     onSelect: (LibrarySort) -> Unit,
 ) {
+    val gap = 0.25f.gridUnitsAsDp()
+    val gapPx = with(androidx.compose.ui.platform.LocalDensity.current) { gap.roundToPx() }
     Popup(
-        popupPositionProvider = LightAnchoredMenuPositionProvider(anchorBounds),
+        popupPositionProvider = LightAnchoredMenuPositionProvider(anchorBounds, gapPx = gapPx),
         onDismissRequest = onDismiss,
         properties = PopupProperties(focusable = true),
     ) {

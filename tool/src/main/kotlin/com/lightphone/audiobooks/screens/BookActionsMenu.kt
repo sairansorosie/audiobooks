@@ -41,6 +41,7 @@ internal class LightAnchoredMenuPositionProvider(
     private val target: IntRect,
     private val alignEnd: Boolean = true,
     private val alignCenter: Boolean = false,
+    private val gapPx: Int = 6,
 ) : PopupPositionProvider {
     override fun calculatePosition(
         anchorBounds: IntRect,
@@ -57,8 +58,8 @@ internal class LightAnchoredMenuPositionProvider(
             else -> target.left
         }
         val x = requestedX.coerceIn(leftLimit, rightLimit)
-        // A small, visible two-dp gap from the drawn ellipsis, not its touch box.
-        val gap = 6
+        // Gap is relative to the visible trigger, not its touch box.
+        val gap = gapPx.coerceAtLeast(0)
         val below = target.bottom + gap
         val above = target.top - popupContentSize.height - gap
         val fitsBelow = below + popupContentSize.height <= windowSize.height - edge
