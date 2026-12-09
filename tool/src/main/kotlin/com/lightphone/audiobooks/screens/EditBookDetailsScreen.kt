@@ -157,15 +157,14 @@ internal class EditBookDetailsScreen(
         val themeColors by LightThemeController.colors.collectAsState()
         LightTheme(colors = themeColors) {
             Column(
-                modifier = Modifier.fillMaxSize().background(LightThemeTokens.colors.background)
-                    .padding(top = 1f.gridUnitsAsDp()),
+                modifier = Modifier.fillMaxSize().background(LightThemeTokens.colors.background),
             ) {
                 LightTopBar(
                     center = LightTopBarCenter.Text("Edit Book Details"),
                 )
                 Box(modifier = Modifier.weight(1f)) {
                     LightScrollView {
-                        Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp)) {
+                        Column(modifier = Modifier.fillMaxWidth().padding(start = 1f.gridUnitsAsDp(), top = 1f.gridUnitsAsDp(), bottom = 1f.gridUnitsAsDp())) {
                             editField("Book title", ui.draft.title, "title", "Enter book title")
                             editField("Author", ui.draft.author, "author", "Optional")
                             editField("Series name", ui.draft.seriesName, "seriesName", "Optional")

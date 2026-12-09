@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -84,8 +85,7 @@ class SettingsScreen(sealedActivity: SealedLightActivity) :
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(LightThemeTokens.colors.background)
-                        .padding(top = 1f.gridUnitsAsDp()),
+                        .background(LightThemeTokens.colors.background),
                 ) {
                     LightTopBar(
                         leftButton = LightBarButton.LightIcon(
@@ -94,13 +94,14 @@ class SettingsScreen(sealedActivity: SealedLightActivity) :
                             contentDescription = "Back to Library",
                         ),
                         center = LightTopBarCenter.Text("Settings"),
+                        modifier = Modifier.padding(bottom = 1f.gridUnitsAsDp()),
                     )
                     Column(modifier = Modifier.weight(1f)) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
                             .lightClickable { viewModel.toggleAutoPlayNext() }
-                            .padding(horizontal = 24.dp, vertical = 14.dp),
+                            .heightIn(min = 48.dp).padding(horizontal = 1f.gridUnitsAsDp(), vertical = 0.75f.gridUnitsAsDp()),
                         verticalAlignment = Alignment.Top,
                     ) {
                         // Toggle sits immediately left of its action label,
@@ -145,7 +146,7 @@ class SettingsScreen(sealedActivity: SealedLightActivity) :
                         modifier = Modifier
                             .fillMaxWidth()
                             .lightClickable { openScanProgress() }
-                            .padding(horizontal = 24.dp, vertical = 14.dp),
+                            .heightIn(min = 48.dp).padding(horizontal = 1f.gridUnitsAsDp(), vertical = 0.75f.gridUnitsAsDp()),
                     )
                 }
             }

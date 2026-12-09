@@ -185,8 +185,7 @@ internal class BookOptionsScreen(
             Box(modifier = Modifier.fillMaxSize()) {
                 Column(
                     modifier = Modifier.fillMaxSize()
-                        .background(LightThemeTokens.colors.background)
-                        .padding(top = 1f.gridUnitsAsDp()),
+                        .background(LightThemeTokens.colors.background),
                 ) {
                     LightTopBar(
                         leftButton = LightBarButton.LightIcon(
@@ -204,7 +203,7 @@ internal class BookOptionsScreen(
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.fillMaxWidth()
-                            .padding(start = 24.dp, end = 24.dp, top = 12.dp, bottom = 16.dp)
+                            .padding(start = 1f.gridUnitsAsDp(), end = 1f.gridUnitsAsDp(), top = 1f.gridUnitsAsDp(), bottom = 1f.gridUnitsAsDp())
                             .semantics { contentDescription = ui.title },
                     )
                     Box(modifier = Modifier.weight(1f)) {
@@ -230,7 +229,7 @@ internal class BookOptionsScreen(
                                 LightText(
                                     text = error,
                                     variant = LightTextVariant.Detail,
-                                    modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
+                                    modifier = Modifier.padding(start = 1f.gridUnitsAsDp(), top = 0.75f.gridUnitsAsDp(), bottom = 0.75f.gridUnitsAsDp()),
                                 )
                             }
                         }
@@ -264,6 +263,6 @@ private fun BookOptionTextRow(label: String, enabled: Boolean, onClick: () -> Un
         modifier = Modifier.fillMaxWidth()
             .lightClickable(enabled = enabled, onClickLabel = label, onClick = onClick)
             .heightIn(min = 48.dp)
-            .padding(horizontal = 24.dp, vertical = 12.dp),
+            .padding(start = 1f.gridUnitsAsDp(), top = 0.75f.gridUnitsAsDp(), bottom = 0.75f.gridUnitsAsDp()),
     )
 }

@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
@@ -126,8 +127,7 @@ class ChaptersPickerScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(LightThemeTokens.colors.background)
-                        .padding(top = 1f.gridUnitsAsDp()),
+                        .background(LightThemeTokens.colors.background),
                 ) {
                     LightTopBar(
                         leftButton = LightBarButton.LightIcon(
@@ -139,7 +139,7 @@ class ChaptersPickerScreen(
                     )
                     Column(
                         modifier = Modifier.fillMaxWidth()
-                            .padding(start = 24.dp, end = 24.dp, top = 12.dp, bottom = 16.dp),
+                            .padding(start = 1f.gridUnitsAsDp(), end = 1f.gridUnitsAsDp(), top = 1f.gridUnitsAsDp(), bottom = 1f.gridUnitsAsDp()),
                     ) {
                         LightText(
                             text = playback.title,
@@ -208,7 +208,7 @@ private fun ChapterRow(
             // Left margin only: the scroll view already reserves the right
             // gutter, so a symmetric padding would double-inset the row and
             // leave the duration floating off the right edge.
-            .padding(start = 24.dp, top = 14.dp, bottom = 14.dp),
+            .heightIn(min = 48.dp).padding(start = 1f.gridUnitsAsDp(), top = 0.75f.gridUnitsAsDp(), bottom = 0.75f.gridUnitsAsDp()),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         SelectionEmphasisText(

@@ -244,27 +244,25 @@ class LibraryScreen(private val audioActivity: SealedLightActivity) :
                         .fillMaxSize()
                         .background(LightThemeTokens.colors.background),
                 ) {
-                    // The Library has no top bar; reserve the same height as
-                    // the side (scrollbar) buffer so the top gap matches the
-                    // gutters around the list.
-                    Spacer(modifier = Modifier.height(2f.gridUnitsAsDp()))
+                    // Headerless landing screen: use the shared one-grid top margin.
+                    Spacer(modifier = Modifier.height(1f.gridUnitsAsDp()))
                     LightText(
                         text = "Audiobooks",
                         variant = LightTextVariant.Heading,
-                        modifier = Modifier.padding(start = 24.dp, bottom = 8.dp),
+                        modifier = Modifier.padding(start = 1f.gridUnitsAsDp(), end = 1f.gridUnitsAsDp(), bottom = 1f.gridUnitsAsDp()),
                     )
                     sortError?.let { message ->
                         LightText(
                             text = message,
                             variant = LightTextVariant.Detail,
-                            modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp),
+                            modifier = Modifier.padding(horizontal = 1f.gridUnitsAsDp(), vertical = 4.dp),
                         )
                     }
                     discoveryError?.let { message ->
                         LightText(
                             text = message,
                             variant = LightTextVariant.Detail,
-                            modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp),
+                            modifier = Modifier.padding(horizontal = 1f.gridUnitsAsDp(), vertical = 4.dp),
                         )
                     }
                     Box(modifier = Modifier.weight(1f)) {
@@ -272,7 +270,7 @@ class LibraryScreen(private val audioActivity: SealedLightActivity) :
                             if (!loading || books.isNotEmpty()) {
                                 Row(
                                     modifier = Modifier.fillMaxWidth()
-                                        .padding(start = 24.dp, end = 24.dp, bottom = 0.dp)
+                                        .padding(start = 1f.gridUnitsAsDp())
                                         .heightIn(min = 48.dp),
                                     verticalAlignment = Alignment.CenterVertically,
                                 ) {
@@ -427,7 +425,7 @@ private fun BookRow(
             modifier = Modifier
                 .fillMaxWidth()
                 .lightClickable(onClick = onOpen)
-                .padding(start = 24.dp, top = 10.dp, bottom = 10.dp),
+                .padding(start = 1f.gridUnitsAsDp(), top = 0.75f.gridUnitsAsDp(), bottom = 0.75f.gridUnitsAsDp()),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             // Keep volume number and first title line in one top-aligned group;
@@ -526,7 +524,7 @@ private fun LibraryRowDivider() {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 24.dp)
+            .padding(start = 1f.gridUnitsAsDp())
             .height(1.dp)
             .background(LightThemeTokens.colors.contentSecondary.copy(alpha = 0.2f)),
     )
@@ -537,6 +535,6 @@ private fun StatusText(text: String) {
     LightText(
         text = text,
         variant = LightTextVariant.Copy,
-        modifier = Modifier.padding(24.dp),
+        modifier = Modifier.padding(start = 1f.gridUnitsAsDp(), top = 1f.gridUnitsAsDp(), bottom = 1f.gridUnitsAsDp()),
     )
 }

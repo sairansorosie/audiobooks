@@ -83,7 +83,7 @@ class ScanProgressScreen(sealedActivity: SealedLightActivity) :
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxWidth()
-                            .padding(horizontal = 24.dp),
+                            .padding(horizontal = 1f.gridUnitsAsDp()),
                         verticalArrangement = Arrangement.Center,
                     ) {
                     LightText(

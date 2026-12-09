@@ -628,8 +628,7 @@ class PlayerScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(LightThemeTokens.colors.background)
-                        .padding(top = 1f.gridUnitsAsDp()),
+                        .background(LightThemeTokens.colors.background),
                 ) {
                     Box(modifier = Modifier.fillMaxWidth()) {
                         LightTopBar(
@@ -791,7 +790,7 @@ private fun PlayerContent(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(horizontal = 24.dp),
+            .padding(horizontal = 1f.gridUnitsAsDp()),
     ) {
         LightText(
             text = state.title,
@@ -799,7 +798,7 @@ private fun PlayerContent(
             align = TextAlign.Center,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = 16.dp),
+                .padding(top = 1f.gridUnitsAsDp()),
         )
         state.author?.takeIf { it.isNotBlank() }?.let { author ->
             LightText(
