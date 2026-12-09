@@ -77,12 +77,13 @@ internal class LightAnchoredMenuPositionProvider(
 
 /** Space available on the larger side of a trigger, reserved for a non-overlapping popup. */
 @Composable
-internal fun anchoredMenuMaxHeight(anchor: IntRect): androidx.compose.ui.unit.Dp {
+internal fun anchoredMenuMaxHeight(anchor: IntRect, gapPx: Int = 6): androidx.compose.ui.unit.Dp {
     val configuration = androidx.compose.ui.platform.LocalConfiguration.current
     val density = androidx.compose.ui.platform.LocalDensity.current
     val windowHeight = with(density) { configuration.screenHeightDp.dp.roundToPx() }
-    val above = (anchor.top - 14).coerceAtLeast(0)
-    val below = (windowHeight - anchor.bottom - 14).coerceAtLeast(0)
+    val clearance = 8 + gapPx.coerceAtLeast(0)
+    val above = (anchor.top - clearance).coerceAtLeast(0)
+    val below = (windowHeight - anchor.bottom - clearance).coerceAtLeast(0)
     return with(density) { maxOf(above, below).toDp() }
 }
 

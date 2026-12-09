@@ -18,6 +18,22 @@ class LightAnchoredMenuPositionProviderTest {
             IntRect(250, 100, 280, 130), IntSize(180, 120), IntSize(360, 600)))
     }
 
+    @Test fun customGapUsesVisibleTriggerBottom() {
+        val anchor = IntRect(250, 100, 280, 130)
+        val menu = LightAnchoredMenuPositionProvider(anchor, gapPx = 10).calculatePosition(
+            anchor, IntSize(360, 600), LayoutDirection.Ltr, IntSize(180, 120),
+        )
+        assertEquals(IntOffset(100, 140), menu)
+    }
+
+    @Test fun customGapIsPreservedWhenMenuFlipsAbove() {
+        val anchor = IntRect(250, 490, 280, 510)
+        val menu = LightAnchoredMenuPositionProvider(anchor, gapPx = 10).calculatePosition(
+            anchor, IntSize(360, 600), LayoutDirection.Ltr, IntSize(180, 100),
+        )
+        assertEquals(IntOffset(100, 380), menu)
+    }
+
     @Test fun menuFlipsAboveWhenCloseToBottom() {
         assertEquals(IntOffset(100, 384), calculate(
             IntRect(250, 490, 280, 510), IntSize(180, 100), IntSize(360, 600)))

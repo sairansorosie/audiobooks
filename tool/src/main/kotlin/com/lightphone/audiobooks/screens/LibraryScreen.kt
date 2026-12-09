@@ -397,7 +397,7 @@ private fun LibrarySortMenu(
     ) {
         Column(
             modifier = Modifier.width(IntrinsicSize.Max)
-                .heightIn(max = anchoredMenuMaxHeight(anchorBounds))
+                .heightIn(max = anchoredMenuMaxHeight(anchorBounds, gapPx))
                 .border(1.dp, LightThemeTokens.colors.contentSecondary.copy(alpha = 0.28f))
                 .background(LightThemeTokens.colors.background)
                 .verticalScroll(rememberScrollState())
