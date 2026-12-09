@@ -249,7 +249,7 @@ class LibraryScreen(private val audioActivity: SealedLightActivity) :
                     LightText(
                         text = "Audiobooks",
                         variant = LightTextVariant.Heading,
-                        modifier = Modifier.padding(start = 1f.gridUnitsAsDp(), end = 1f.gridUnitsAsDp(), bottom = 0.25f.gridUnitsAsDp()),
+                        modifier = Modifier.padding(start = 1f.gridUnitsAsDp(), end = 1f.gridUnitsAsDp(), bottom = 0.5f.gridUnitsAsDp()),
                     )
                     sortError?.let { message ->
                         LightText(
@@ -272,32 +272,36 @@ class LibraryScreen(private val audioActivity: SealedLightActivity) :
                                     modifier = Modifier.fillMaxWidth()
                                         .padding(start = 1f.gridUnitsAsDp())
                                         .heightIn(min = 48.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
+                                    verticalAlignment = Alignment.Top,
                                 ) {
                                     LightText(
                                         text = libraryBookCountLabel(books),
                                         variant = LightTextVariant.Detail,
-                                        modifier = Modifier.weight(1f).padding(vertical = 6.dp),
+                                        modifier = Modifier.weight(1f),
                                     )
-                                    Row(
+                                    // Keep the full sort touch area; align its visible label
+                                    // near the title instead of centering it in a tall row.
+                                    Box(
                                         modifier = Modifier
                                             .onGloballyPositioned { sortAnchor = popupAnchorBounds(it) }
                                             .lightClickable(onClickLabel = "Sort books") { sortMenuOpen = true }
                                             .heightIn(min = 48.dp)
-                                            .padding(start = 8.dp, top = 6.dp, bottom = 6.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
+                                            .padding(start = 0.5f.gridUnitsAsDp()),
+                                        contentAlignment = Alignment.TopEnd,
                                     ) {
-                                        LightText(
-                                            text = librarySortLabel(selectedSort),
-                                            variant = LightTextVariant.Paragraph,
-                                        )
-                                        Spacer(modifier = Modifier.width(6.dp))
-                                        LightIcon(
-                                            icon = LightIcons.DOWN,
-                                            modifier = Modifier.offset(y = (-3).dp),
-                                            size = 1.0f,
-                                            contentDescription = null,
-                                        )
+                                        Row(verticalAlignment = Alignment.CenterVertically) {
+                                            LightText(
+                                                text = librarySortLabel(selectedSort),
+                                                variant = LightTextVariant.Paragraph,
+                                            )
+                                            Spacer(modifier = Modifier.width(0.5f.gridUnitsAsDp()))
+                                            LightIcon(
+                                                icon = LightIcons.DOWN,
+                                                modifier = Modifier.offset(y = (-3).dp),
+                                                size = 1.0f,
+                                                contentDescription = null,
+                                            )
+                                        }
                                     }
                                 }
                             }
