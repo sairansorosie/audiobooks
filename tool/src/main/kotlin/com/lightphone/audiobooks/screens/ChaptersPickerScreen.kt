@@ -139,7 +139,7 @@ class ChaptersPickerScreen(
                     )
                     Column(
                         modifier = Modifier.fillMaxWidth()
-                            .padding(start = 1f.gridUnitsAsDp(), end = 1f.gridUnitsAsDp(), top = 1f.gridUnitsAsDp(), bottom = 1f.gridUnitsAsDp()),
+                            .padding(start = 1f.gridUnitsAsDp(), end = 1f.gridUnitsAsDp(), top = 1f.gridUnitsAsDp(), bottom = 0.5f.gridUnitsAsDp()),
                     ) {
                         LightText(
                             text = playback.title,
@@ -152,7 +152,7 @@ class ChaptersPickerScreen(
                                 LightText(
                                     text = "$remaining left (${formatSpeed(playback.speed)})",
                                     variant = LightTextVariant.Detail,
-                                    modifier = Modifier.padding(top = 4.dp),
+                                    modifier = Modifier.padding(top = 0.25f.gridUnitsAsDp()),
                                 )
                             }
                     }

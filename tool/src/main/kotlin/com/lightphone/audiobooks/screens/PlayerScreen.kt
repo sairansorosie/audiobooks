@@ -807,7 +807,7 @@ private fun PlayerContent(
                 align = TextAlign.Center,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 2.dp),
+                    .padding(top = 0.25f.gridUnitsAsDp()),
             )
         }
         if (showChapter) {

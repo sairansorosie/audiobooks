@@ -249,7 +249,7 @@ class LibraryScreen(private val audioActivity: SealedLightActivity) :
                     LightText(
                         text = "Audiobooks",
                         variant = LightTextVariant.Heading,
-                        modifier = Modifier.padding(start = 1f.gridUnitsAsDp(), end = 1f.gridUnitsAsDp(), bottom = 1f.gridUnitsAsDp()),
+                        modifier = Modifier.padding(start = 1f.gridUnitsAsDp(), end = 1f.gridUnitsAsDp(), bottom = 0.25f.gridUnitsAsDp()),
                     )
                     sortError?.let { message ->
                         LightText(
@@ -454,7 +454,7 @@ private fun BookRow(
                             text = book.author,
                             variant = LightTextVariant.Paragraph,
                             lighten = true,
-                            modifier = Modifier.padding(top = 4.dp),
+                            modifier = Modifier.padding(top = 0.25f.gridUnitsAsDp()),
                         )
                     }
                     if (showSeriesLabel) {
@@ -463,7 +463,7 @@ private fun BookRow(
                                 text = series,
                                 variant = LightTextVariant.Detail,
                                 lighten = true,
-                                modifier = Modifier.padding(top = 4.dp),
+                                modifier = Modifier.padding(top = 0.25f.gridUnitsAsDp()),
                             )
                         }
                     }

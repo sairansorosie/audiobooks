@@ -203,7 +203,7 @@ internal class BookOptionsScreen(
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.fillMaxWidth()
-                            .padding(start = 1f.gridUnitsAsDp(), end = 1f.gridUnitsAsDp(), top = 1f.gridUnitsAsDp(), bottom = 1f.gridUnitsAsDp())
+                            .padding(start = 1f.gridUnitsAsDp(), end = 1f.gridUnitsAsDp(), top = 1f.gridUnitsAsDp(), bottom = 0.5f.gridUnitsAsDp())
                             .semantics { contentDescription = ui.title },
                     )
                     Box(modifier = Modifier.weight(1f)) {

@@ -164,7 +164,8 @@ internal class EditBookDetailsScreen(
                 )
                 Box(modifier = Modifier.weight(1f)) {
                     LightScrollView {
-                        Column(modifier = Modifier.fillMaxWidth().padding(start = 1f.gridUnitsAsDp(), top = 1f.gridUnitsAsDp(), bottom = 1f.gridUnitsAsDp())) {
+                        // Each field label already supplies its SDK-aligned 1 GU top inset.
+                        Column(modifier = Modifier.fillMaxWidth().padding(start = 1f.gridUnitsAsDp(), bottom = 1f.gridUnitsAsDp())) {
                             editField("Book title", ui.draft.title, "title", "Enter book title")
                             editField("Author", ui.draft.author, "author", "Optional")
                             editField("Series name", ui.draft.seriesName, "seriesName", "Optional")
